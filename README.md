@@ -12,6 +12,12 @@ ChessCast is a **powerful and feature-rich Telegram bot** designed for chess lov
 
 ✅ **Daily Chess Puzzles** – Challenge yourself with new puzzles every day.
 
+✅ **Puzzle Streak System** – Track your daily puzzle solving streak and compete!
+
+✅ **Rating Progress Tracker** – Monitor your rating changes over time.
+
+✅ **Achievement System** – Unlock achievements as you improve!
+
 ✅ **Beautiful Chess Images** – Get amazing chess-themed wallpapers.
 
 ✅ **Multi-Language Support** – Available in **English, Azerbaijani, Russian, and Turkish**.
@@ -24,25 +30,31 @@ Getting started is simple! Just click below and send `/start` to activate the bo
 📌 **[Start Chatting with ChessCast Bot](https://t.me/chesscast_bot)**
 
 ### 🔹 **Main Commands:**
-`/start` – Activate the bot and receive your first chess fact.
 
-`/puzzle` – Get a new daily chess puzzle.
+**Getting Started:**
+- `/start` – Activate the bot and receive your first chess fact
+- `/menu` – Open interactive menu with all features
+- `/about` – Learn about the bot and its features
 
-`/lichessarena <rating>` – View live Lichess tournaments.
+**Puzzles & Progress:**
+- `/puzzle` – Get a new daily chess puzzle
+- `/streak` – View your puzzle solving streak
+- `/progress` – Check your rating progress over time
+- `/achievements` – View your earned achievements
 
-`/lichessprofile <username>` – Check a Lichess player profile.
+**Profiles & Ratings:**
+- `/lichessprofile <username>` – Check a Lichess player profile
+- `/chessprofile <username>` – Check a Chess.com player profile
+- `/setrating <username>` – Automatically fetch and save your rating
+- `/topplayers` – View the top-rated players using the bot
 
-`/chessprofile <username>` – Check a Chess.com player profile.
+**Tournaments:**
+- `/lichessarena <rating>` – View live Lichess tournaments
 
-`/setrating <username>` – Automatically fetch and save your rating.
-
-`/topplayers` – View the top-rated players using the bot.
-
-`/language` – Change the bot language.
-
-`/unsubscribe` – Stop receiving daily chess facts.
-
-🔗 **Check out all commands in the `/about` section inside the bot!**
+**Settings:**
+- `/language` – Change the bot language
+- `/donate` – Support the development
+- `/unsubscribe` – Stop receiving daily notifications
 
 ---
 
@@ -82,12 +94,63 @@ If you enjoy using ChessCast, consider **supporting the project** with a coffee!
 
 ## 🔧 **Technical Details**
 ChessCast Bot is built using:
-- **Python & aiogram / python-telegram-bot** – Telegram API handling
-- **PostgreSQL** – User data storage
-- **GPT4-turbo APIs** – Send chess fact
-- **Unsplash APIs** – Send chess images
+- **Python 3.11+** & **python-telegram-bot** – Telegram API handling
+- **PostgreSQL** & **asyncpg** – Async database operations
+- **OpenAI GPT-3.5** – AI-generated chess facts
+- **Unsplash API** – Chess images
 - **Lichess.org & Chess.com APIs** – Chess data integration
-- **Railway** – Deployment
+
+### 📁 **Project Structure**
+```
+ChessCast/
+├── main.py                 # Entry point
+├── config.py               # Configuration & logging
+├── api/                    # External API integrations
+│   ├── chess_com_api.py
+│   ├── gpt_api.py
+│   ├── lichess_api.py
+│   └── unsplash_api.py
+├── handlers/               # Telegram bot handlers
+│   ├── commands.py         # Command handlers
+│   ├── callbacks.py        # Callback query handlers
+│   └── scheduled.py        # Scheduled daily tasks
+├── services/               # Business logic
+│   └── achievements.py
+├── repositories/           # Database operations
+│   ├── user_repo.py
+│   ├── streak_repo.py
+│   ├── rating_repo.py
+│   └── achievement_repo.py
+├── keyboards/              # Telegram inline keyboards
+│   └── menus.py
+├── locales/                # Translations (az, en, ru, tr)
+│   ├── messages.py
+│   └── prompts.py
+└── core/                   # Core utilities
+    ├── database.py
+    └── scheduler.py
+```
+
+### 🚀 **Running Locally**
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/ChessCast.git
+cd ChessCast
+
+# Create virtual environment
+python -m venv .venv
+source .venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your credentials
+
+# Run the bot
+python main.py
+```
 
 ### 📌 **Want to Contribute?**
 If you're a developer and want to contribute, feel free to fork the repo and submit a PR!
