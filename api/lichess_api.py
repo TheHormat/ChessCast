@@ -1,7 +1,7 @@
 import requests
-from core.languages import MESSAGES
 import httpx
 import logging
+from locales.messages import MESSAGES
 
 
 logging.basicConfig(

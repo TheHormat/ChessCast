@@ -1,6 +1,5 @@
 import pytest
-import asyncio
-from core.bot import send_daily_puzzle, send_daily_chess_images
+from handlers.scheduled import send_daily_puzzle, send_daily_chess_images
 
 @pytest.mark.asyncio
 async def test_send_daily_puzzle():

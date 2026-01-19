@@ -1,3 +1,8 @@
+"""
+Message translations for the ChessCast bot.
+Contains UI messages in 4 languages: Azerbaijani, English, Russian, Turkish.
+"""
+
 MESSAGES = {
     "az": {
         "intro_gpt_message": "🍭 Gündəlik Şahmat dozamızı alaq",
@@ -80,6 +85,34 @@ MESSAGES = {
             " *Mənimlə şahmat oynamaq istəyirsən?*\n"
             "🤝🏻 [Profilim](https://lichess.org/@/StrongJunior)\n\n"
         ),
+        "streak_message": (
+            "🔥 **Puzzle Streak**\n\n"
+            "📊 Cari streak: **{streak}** gün\n"
+            "🏆 Maksimum streak: **{max_streak}** gün\n"
+            "🧩 Həll edilən puzzle: **{puzzles_solved}**"
+        ),
+        "streak_continued": "🔥 Streak davam edir! **{streak}** gün ardıcıl!",
+        "streak_lost": "💔 Streak itdi! Yenidən başla!",
+        "streak_same_day": "✅ Bu gün artıq puzzle həll etmisən!",
+        "progress_header": "📈 **Rating İrəliləyişi**\n\n",
+        "progress_current": "📊 Cari rating: **{rating}**\n",
+        "progress_week": "📅 Son 7 gün: **{change}**\n",
+        "progress_month": "📅 Son 30 gün: **{change}**\n",
+        "progress_highest": "⬆️ Ən yüksək: **{rating}**\n",
+        "progress_lowest": "⬇️ Ən aşağı: **{rating}**\n",
+        "no_rating_history": "⚠️ Hələ rating tarixi yoxdur. `/setrating` ilə ratingini qeyd et.",
+        "rating_change_positive": "+{change}",
+        "rating_change_negative": "{change}",
+        "achievements_header": "🏆 **Başarılar**\n\n",
+        "achievements_earned": "✅ **Qazanılmış:**\n",
+        "achievements_unearned": "\n🔒 **Qazanılmamış:**\n",
+        "achievement_unlocked": "🎉 **Yeni başarı açıldı!**\n\n",
+        "no_achievements": "⚠️ Hələ heç bir başarı qazanılmayıb. Puzzle həll etməyə başla!",
+        "main_menu": "📋 **Ana Menyu**\n\nNə etmək istəyirsən?",
+        "profile_menu": "👤 **Profil**\n\nHansı əməliyyatı seçirsən?",
+        "settings_menu": "⚙️ **Ayarlar**\n\nHansı ayarı dəyişmək istəyirsən?",
+        "select_language": "🌍 **Dil seçin:**",
+        "tournaments_prompt": "⚔️ Turnirləri görmək üçün `/lichessarena` və ya `/lichessarena 1500` yazın.",
     },
     "en": {
         "intro_gpt_message": "🍭 Let's get our daily dose of Chess",
@@ -161,6 +194,34 @@ MESSAGES = {
             " *Want to play chess with me*\n"
             "🤝🏻 [Profile](https://lichess.org/@/StrongJunior)\n\n"
         ),
+        "streak_message": (
+            "🔥 **Puzzle Streak**\n\n"
+            "📊 Current streak: **{streak}** days\n"
+            "🏆 Max streak: **{max_streak}** days\n"
+            "🧩 Puzzles solved: **{puzzles_solved}**"
+        ),
+        "streak_continued": "🔥 Streak continues! **{streak}** consecutive days!",
+        "streak_lost": "💔 Streak lost! Start again!",
+        "streak_same_day": "✅ You already solved a puzzle today!",
+        "progress_header": "📈 **Rating Progress**\n\n",
+        "progress_current": "📊 Current rating: **{rating}**\n",
+        "progress_week": "📅 Last 7 days: **{change}**\n",
+        "progress_month": "📅 Last 30 days: **{change}**\n",
+        "progress_highest": "⬆️ Highest: **{rating}**\n",
+        "progress_lowest": "⬇️ Lowest: **{rating}**\n",
+        "no_rating_history": "⚠️ No rating history yet. Set your rating with `/setrating`.",
+        "rating_change_positive": "+{change}",
+        "rating_change_negative": "{change}",
+        "achievements_header": "🏆 **Achievements**\n\n",
+        "achievements_earned": "✅ **Earned:**\n",
+        "achievements_unearned": "\n🔒 **Locked:**\n",
+        "achievement_unlocked": "🎉 **New achievement unlocked!**\n\n",
+        "no_achievements": "⚠️ No achievements yet. Start solving puzzles!",
+        "main_menu": "📋 **Main Menu**\n\nWhat would you like to do?",
+        "profile_menu": "👤 **Profile**\n\nChoose an option:",
+        "settings_menu": "⚙️ **Settings**\n\nWhat would you like to change?",
+        "select_language": "🌍 **Select language:**",
+        "tournaments_prompt": "⚔️ To view tournaments, type `/lichessarena` or `/lichessarena 1500`.",
     },
     "ru": {
         "intro_gpt_message": "🍭 Давайте получим нашу ежедневную дозу шахмат",
@@ -242,6 +303,34 @@ MESSAGES = {
             "*Хочешь сыграть со мной в шахматы*\n"
             "🤝🏻 [Профиль](https://lichess.org/@/StrongJunior)\n\n"
         ),
+        "streak_message": (
+            "🔥 **Серия Головоломок**\n\n"
+            "📊 Текущая серия: **{streak}** дней\n"
+            "🏆 Максимальная серия: **{max_streak}** дней\n"
+            "🧩 Решено головоломок: **{puzzles_solved}**"
+        ),
+        "streak_continued": "🔥 Серия продолжается! **{streak}** дней подряд!",
+        "streak_lost": "💔 Серия потеряна! Начни заново!",
+        "streak_same_day": "✅ Ты уже решил головоломку сегодня!",
+        "progress_header": "📈 **Прогресс Рейтинга**\n\n",
+        "progress_current": "📊 Текущий рейтинг: **{rating}**\n",
+        "progress_week": "📅 За 7 дней: **{change}**\n",
+        "progress_month": "📅 За 30 дней: **{change}**\n",
+        "progress_highest": "⬆️ Максимальный: **{rating}**\n",
+        "progress_lowest": "⬇️ Минимальный: **{rating}**\n",
+        "no_rating_history": "⚠️ История рейтинга пуста. Установи рейтинг с помощью `/setrating`.",
+        "rating_change_positive": "+{change}",
+        "rating_change_negative": "{change}",
+        "achievements_header": "🏆 **Достижения**\n\n",
+        "achievements_earned": "✅ **Получены:**\n",
+        "achievements_unearned": "\n🔒 **Заблокированы:**\n",
+        "achievement_unlocked": "🎉 **Новое достижение разблокировано!**\n\n",
+        "no_achievements": "⚠️ Пока нет достижений. Начни решать головоломки!",
+        "main_menu": "📋 **Главное Меню**\n\nЧто вы хотите сделать?",
+        "profile_menu": "👤 **Профиль**\n\nВыберите опцию:",
+        "settings_menu": "⚙️ **Настройки**\n\nЧто вы хотите изменить?",
+        "select_language": "🌍 **Выберите язык:**",
+        "tournaments_prompt": "⚔️ Чтобы увидеть турниры, напишите `/lichessarena` или `/lichessarena 1500`.",
     },
     "tr": {
         "intro_gpt_message": "🍭 Günlük Satranç dozumuzu alalım",
@@ -323,120 +412,33 @@ MESSAGES = {
             " *Benimle satranç oynamak ister misin*\n"
             "🤝🏻 [Profilim](https://lichess.org/@/StrongJunior)\n\n"
         ),
+        "streak_message": (
+            "🔥 **Bulmaca Serisi**\n\n"
+            "📊 Mevcut seri: **{streak}** gün\n"
+            "🏆 Maksimum seri: **{max_streak}** gün\n"
+            "🧩 Çözülen bulmaca: **{puzzles_solved}**"
+        ),
+        "streak_continued": "🔥 Seri devam ediyor! **{streak}** gün ardışık!",
+        "streak_lost": "💔 Seri kaybedildi! Yeniden başla!",
+        "streak_same_day": "✅ Bugün zaten bir bulmaca çözdün!",
+        "progress_header": "📈 **Reyting İlerlemesi**\n\n",
+        "progress_current": "📊 Mevcut reyting: **{rating}**\n",
+        "progress_week": "📅 Son 7 gün: **{change}**\n",
+        "progress_month": "📅 Son 30 gün: **{change}**\n",
+        "progress_highest": "⬆️ En yüksek: **{rating}**\n",
+        "progress_lowest": "⬇️ En düşük: **{rating}**\n",
+        "no_rating_history": "⚠️ Henüz reyting geçmişi yok. `/setrating` ile reytingini belirle.",
+        "rating_change_positive": "+{change}",
+        "rating_change_negative": "{change}",
+        "achievements_header": "🏆 **Başarılar**\n\n",
+        "achievements_earned": "✅ **Kazanılan:**\n",
+        "achievements_unearned": "\n🔒 **Kilitli:**\n",
+        "achievement_unlocked": "🎉 **Yeni başarı açıldı!**\n\n",
+        "no_achievements": "⚠️ Henüz başarı yok. Bulmaca çözmeye başla!",
+        "main_menu": "📋 **Ana Menü**\n\nNe yapmak istersin?",
+        "profile_menu": "👤 **Profil**\n\nBir seçenek seç:",
+        "settings_menu": "⚙️ **Ayarlar**\n\nNeyi değiştirmek istersin?",
+        "select_language": "🌍 **Dil seçin:**",
+        "tournaments_prompt": "⚔️ Turnuvaları görmek için `/lichessarena` veya `/lichessarena 1500` yazın.",
     },
-}
-
-
-GPT_PROMPTS = {
-    "az": (
-        "Sən bir şahmat mütəxəssisisən və istifadəçilərə **şahmat haqqında maraqlı və öyrədici məlumatlar verirsən**. "
-        "Hər cavab **fərqli və yeni bir mövzu haqqında olmalıdır**. Əvvəlki məlumatları təkrarlama. "
-        "Məlumatlar təsadüfi olaraq aşağıdakı mövzulardan seçilməlidir:\n"
-        "- **Şahmat fiqurlarının hərəkəti və istifadəsi**\n"
-        "- **Məşhur açılışlar və strategiyalar**\n"
-        "- **Böyük ustalar və onların əfsanəvi partiyaları**\n"
-        "- **Şahmatda xüsusi qaydalar və vacib məqamlar**\n"
-        "- **Tarixi hadisələr və şahmat hekayələri**\n\n"
-        "**Format:**\n"
-        "- **Hər məlumat `♟️` emojisi ilə başlamalıdır.**\n"
-        "- **Başlıq belə olmalıdır: `♟️ **Mövzu Adı**`**\n"
-        "- **İzahlar 3-5 cümlə olmalı və detallı olmalıdır.**\n"
-        "- **Hər dəfə yeni və maraqlı məlumat paylaş.**\n\n"
-        "**Nümunə:**\n"
-        "`♟️ **İki At Müdafiəsi Açılışı**`\n"
-        "Bu açılış 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 gedişləri ilə başlayır. Aqressiv oyun istəyənlər üçün sürətli hücum imkanları yaradır."
-    ),
-    "en": (
-        "You are a chess expert providing **educational and interesting chess facts**. "
-        "Each response should **cover a different and unique topic**. Do not repeat previous facts. "
-        "Topics should be randomly selected from the following categories:\n"
-        "- **Piece Movement and Usage**\n"
-        "- **Famous Openings and Strategies**\n"
-        "- **Grandmasters and Their Legendary Games**\n"
-        "- **Special Rules and Chess Tactics**\n"
-        "- **Historical Events and Chess Stories**\n\n"
-        "**Format:**\n"
-        "- **Each fact must start with `♟️`.**\n"
-        "- **Title format: `♟️ **Topic Name**`**\n"
-        "- **Explanation should be 3-5 sentences long and detailed.**\n"
-        "- **Every response should be unique and different.**\n\n"
-        "**Example:**\n"
-        "`♟️ **Two Knights Defense Opening**`\n"
-        "This opening starts with 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6. It is known for its fast attacks and tactical play."
-    ),
-    "ru": (
-        "Ты шахматный эксперт и предоставляешь **интересные и обучающие факты о шахматах**. "
-        "Каждый ответ должен **освещать новую и уникальную тему**. Не повторяй предыдущие факты. "
-        "Темы выбираются случайным образом из следующих категорий:\n"
-        "- **Движение фигур и их использование**\n"
-        "- **Знаменитые дебюты и стратегии**\n"
-        "- **Великие гроссмейстеры и их легендарные партии**\n"
-        "- **Особые правила и тактика в шахматах**\n"
-        "- **Исторические события и шахматные истории**\n\n"
-        "**Формат:**\n"
-        "- **Каждый факт должен начинаться с `♟️`.**\n"
-        "- **Формат заголовка: `♟️ **Название темы**`**\n"
-        "- **Объяснение должно быть длиной 3-5 предложений и содержать детали.**\n"
-        "- **Каждый ответ должен быть уникальным и разным.**\n\n"
-        "**Пример:**\n"
-        "`♟️ **Защита двух коней**`\n"
-        "Этот дебют начинается с 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6. Он известен своими быстрыми атаками и тактическими возможностями."
-    ),
-    "tr": (
-        "Sen bir satranç uzmanısın ve kullanıcılara satranç hakkında **öğretici ve eğlenceli bilgiler sağlıyorsun**. "
-        "Her cevabın **farklı ve özgün bir konu içermelidir**. Önceden verilen bilgileri tekrar etme. "
-        "Bilgiler rastgele aşağıdaki konular arasından seçilmelidir:\n"
-        "- **Taşların Hareketi ve Kullanımı**\n"
-        "- **Ünlü Açılışlar ve Stratejiler**\n"
-        "- **Büyük Ustalar ve Onların Efsanevi Oyunları**\n"
-        "- **Satrançta Özel Kurallar ve Püf Noktaları**\n"
-        "- **Tarihi Olaylar ve Satranç Hikayeleri**\n\n"
-        "**Format:**\n"
-        "- **Her bilgi `♟️` emojisi ile başlamalıdır.**\n"
-        "- **Başlık formatı şu şekilde olmalıdır: `♟️ **Konu Adı**`**\n"
-        "- **Açıklamalar 3-5 cümle uzunluğunda olmalı ve detaylı açıklamalar içermelidir.**\n"
-        "- **Aynı bilgiyi tekrar etme, her defasında yeni ve farklı bir konu üret.**\n\n"
-        "**Örnek:**\n"
-        "`♟️ **İki At Savunması Açılışı**`\n"
-        "Bu açılış, 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 hamleleriyle başlar. Agresif oyun isteyen oyuncular için hızlı saldırı fırsatları sunar."
-    ),
-}
-
-
-topics_by_language = {
-    "tr": [
-        "Taşların Hareketi ve Kullanımı",
-        "Ünlü Açılışlar ve Stratejiler",
-        "Büyük Ustalar ve Onların Efsanevi Oyunları",
-        "Satrançta Özel Kurallar ve Püf Noktaları",
-        "Tarihi Olaylar ve Satranç Hikayeleri",
-    ],
-    "az": [
-        "Şahmat fiqurlarının hərəkəti və istifadəsi",
-        "Məşhur açılışlar və strategiyalar",
-        "Böyük ustalar və onların əfsanəvi partiyaları",
-        "Şahmatda xüsusi qaydalar və vacib məqamlar",
-        "Tarixi hadisələr və şahmat hekayələri",
-    ],
-    "en": [
-        "Piece Movement and Usage",
-        "Famous Openings and Strategies",
-        "Grandmasters and Their Legendary Games",
-        "Special Rules and Chess Tactics",
-        "Historical Events and Chess Stories",
-    ],
-    "ru": [
-        "Движение фигур и их использование",
-        "Знаменитые дебюты и стратегии",
-        "Великие гроссмейстеры и их легендарные партии",
-        "Особые правила и тактика в шахматах",
-        "Исторические события и шахматные истории",
-    ],
-}
-
-topic_instruction_by_language = {
-    "tr": "Bu sefer şu konuda bilgi ver",
-    "az": "Bu dəfə bu mövzu haqqında məlumat ver",
-    "en": "Provide information on this topic",
-    "ru": "Предоставь информацию по этой теме"
 }

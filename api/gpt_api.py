@@ -2,9 +2,9 @@ import os
 import openai
 import logging
 import random
-from core.database import get_user_language
 from dotenv import load_dotenv
-from core.languages import (
+from repositories.user_repo import get_user_language
+from locales.prompts import (
     GPT_PROMPTS,
     topics_by_language,
     topic_instruction_by_language,

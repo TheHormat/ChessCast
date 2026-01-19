@@ -1,5 +1,5 @@
 import pytest
-from core.bot import send_chess_fact
+from handlers.scheduled import send_chess_fact
 
 
 @pytest.mark.asyncio

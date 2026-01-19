@@ -40,7 +40,7 @@ def get_random_times():
 
 def schedule_random_times():
     """Only clears random tasks, not daily ones."""
-    from core.bot import send_chess_fact
+    from handlers.scheduled import send_chess_fact
 
     schedule.clear(tag="random")  # ✅ Fix: Only remove random tasks
 
