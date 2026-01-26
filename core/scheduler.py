@@ -16,6 +16,25 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
+def run_async_task(coro_func):
+    """Safely schedule an async function from sync context."""
+    async def wrapper():
+        try:
+            await coro_func()
+        except Exception as e:
+            logger.error(f"❌ Scheduled task error: {e}", exc_info=True)
+
+    try:
+        loop = asyncio.get_running_loop()
+        task = loop.create_task(wrapper())
+        # Add callback to log any unhandled errors
+        task.add_done_callback(lambda t: logger.error(f"Task failed: {t.exception()}") if t.exception() else None)
+        return task
+    except RuntimeError:
+        logger.error("❌ No running event loop found!")
+        return None
+
+
 def get_random_times():
     start_time = 8
     end_time = 20
@@ -48,11 +67,13 @@ def schedule_random_times():
     logger.info(f"📅 Random hours set: {first_time}, {second_time}")
 
     schedule.every().day.at(first_time).do(
-        lambda: asyncio.create_task(send_chess_fact())
+        lambda: run_async_task(send_chess_fact)
     ).tag("random")
     schedule.every().day.at(second_time).do(
-        lambda: asyncio.create_task(send_chess_fact())
+        lambda: run_async_task(send_chess_fact)
     ).tag("random")
+
+    logger.info(f"✅ Random chess fact tasks scheduled at {first_time} and {second_time}")
 
 
 async def schedule_task():
@@ -60,21 +81,36 @@ async def schedule_task():
 
     # ✅ Ensure random hours are scheduled at startup
     logger.info("🕒 Initializing random hour scheduling...")
-    schedule_random_times()
+    try:
+        schedule_random_times()
+    except Exception as e:
+        logger.error(f"❌ Failed to schedule random times: {e}", exc_info=True)
 
     next_midnight = datetime.combine(
         datetime.now().date() + timedelta(days=1), datetime.min.time()
     )
 
+    logger.info(f"🚀 Scheduler loop started. Next midnight reset: {next_midnight}")
+    logger.info(f"📋 Current scheduled jobs: {len(schedule.get_jobs())}")
+    for job in schedule.get_jobs():
+        logger.info(f"   - Job: {job}")
+
     while True:
-        now = datetime.now()
+        try:
+            now = datetime.now()
 
-        if now >= next_midnight:
-            logger.info("🔄 At midnight the program is renewed...")
-            schedule_random_times()  # ✅ Re-run only at midnight
-            next_midnight = datetime.combine(
-                now.date() + timedelta(days=1), datetime.min.time()
-            )
+            if now >= next_midnight:
+                logger.info("🔄 At midnight the program is renewed...")
+                schedule_random_times()
+                next_midnight = datetime.combine(
+                    now.date() + timedelta(days=1), datetime.min.time()
+                )
 
-        schedule.run_pending()
+            # Run pending scheduled tasks
+            schedule.run_pending()
+
+        except Exception as e:
+            logger.error(f"❌ Scheduler loop error: {e}", exc_info=True)
+            # Don't break the loop, continue running
+
         await asyncio.sleep(60)  # ✅ Check tasks every 60 seconds

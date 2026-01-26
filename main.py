@@ -47,11 +47,21 @@ async def main():
     logger.info("Bot starting... ")
 
     try:
-        # Start scheduler in background
-        asyncio.create_task(setup_schedulers())
+        # Start scheduler in background with error handling
+        async def run_scheduler_with_logging():
+            try:
+                logger.info("🚀 Starting scheduler background task...")
+                await setup_schedulers()
+            except Exception as e:
+                logger.error(f"❌ Scheduler crashed: {e}", exc_info=True)
+
+        scheduler_task = asyncio.create_task(run_scheduler_with_logging())
+        logger.info("✅ Scheduler task created")
 
         # Run the bot
         await app.run_polling(drop_pending_updates=True)
+    except Exception as e:
+        logger.error(f"❌ Bot error: {e}", exc_info=True)
     finally:
         await app.shutdown()
 

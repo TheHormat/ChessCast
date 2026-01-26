@@ -48,6 +48,7 @@ def register_command_handlers(app):
     app.add_handler(CommandHandler("chessprofile", chess_profile_command))
     app.add_handler(CommandHandler("donate", donate_command))
     app.add_handler(CommandHandler("unsubscribe", unsubscribe_command))
+    app.add_handler(CommandHandler("testscheduler", test_scheduler_command))
 
 
 async def start_command(update: Update, context: CallbackContext) -> None:
@@ -423,3 +424,55 @@ async def unsubscribe_command(update: Update, context: CallbackContext) -> None:
         await update.message.reply_text(MESSAGES[user_lang]["unsubscribe_success"])
     else:
         await update.message.reply_text(MESSAGES[user_lang]["unsubscribe_already"])
+
+
+async def test_scheduler_command(update: Update, context: CallbackContext) -> None:
+    """Handle /testscheduler command - Test scheduled tasks manually."""
+    import schedule
+    from handlers.scheduled import send_daily_puzzle, send_daily_chess_images, send_chess_fact
+
+    user_id = update.effective_chat.id
+
+    # Check if user is admin (you can add your admin ID here)
+    # ADMIN_IDS = [your_telegram_id]
+    # if user_id not in ADMIN_IDS:
+    #     await update.message.reply_text("⛔ Admin only command")
+    #     return
+
+    if not context.args:
+        jobs = schedule.get_jobs()
+        job_info = "\n".join([f"  - {job}" for job in jobs]) if jobs else "  No jobs scheduled"
+        await update.message.reply_text(
+            f"📋 **Scheduler Status**\n\n"
+            f"Active jobs: {len(jobs)}\n"
+            f"{job_info}\n\n"
+            f"**Usage:**\n"
+            f"/testscheduler puzzle - Test daily puzzle\n"
+            f"/testscheduler images - Test daily images\n"
+            f"/testscheduler fact - Test chess fact",
+            parse_mode="Markdown"
+        )
+        return
+
+    task = context.args[0].lower()
+
+    if task == "puzzle":
+        await update.message.reply_text("🧩 Testing daily puzzle...")
+        await send_daily_puzzle()
+        await update.message.reply_text("✅ Daily puzzle test completed. Check logs for details.")
+
+    elif task == "images":
+        await update.message.reply_text("🖼️ Testing daily images...")
+        await send_daily_chess_images()
+        await update.message.reply_text("✅ Daily images test completed. Check logs for details.")
+
+    elif task == "fact":
+        await update.message.reply_text("💡 Testing chess fact...")
+        await send_chess_fact()
+        await update.message.reply_text("✅ Chess fact test completed. Check logs for details.")
+
+    else:
+        await update.message.reply_text(
+            f"❌ Unknown task: {task}\n\n"
+            f"Available: puzzle, images, fact"
+        )
