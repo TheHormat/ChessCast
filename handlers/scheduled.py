@@ -9,7 +9,7 @@ import schedule
 from telegram import Bot
 from config import BOT_TOKEN
 from locales.messages import MESSAGES
-from repositories.user_repo import get_all_user_ids, get_user_language
+from repositories.user_repo import get_all_user_ids, get_user_language, remove_user
 from api.lichess_api import get_lichess_daily_puzzle
 from api.unsplash_api import get_chess_image
 from api.gpt_api import get_chess_fact
@@ -39,6 +39,7 @@ async def send_daily_puzzle():
         logger.info(f"🧩 Puzzle retrieved: rating={puzzle.get('rating')}")
 
         success_count = 0
+        blocked_users = []
         for user_id in users:
             try:
                 user_lang = await get_user_language(user_id)
@@ -54,9 +55,19 @@ async def send_daily_puzzle():
                 success_count += 1
                 logger.info(f"Daily puzzle sent to {user_id}")
             except Exception as e:
-                logger.error(f"Failed to send puzzle to {user_id}: {e}")
+                error_str = str(e).lower()
+                if "blocked" in error_str or "deactivated" in error_str:
+                    blocked_users.append(user_id)
+                    logger.warning(f"User {user_id} blocked/deactivated, will be removed")
+                else:
+                    logger.error(f"Failed to send puzzle to {user_id}: {e}")
 
-        logger.info(f"✅ Daily puzzle task completed: {success_count}/{len(users)} sent")
+        # Remove blocked users from database
+        for user_id in blocked_users:
+            await remove_user(user_id)
+            logger.info(f"🗑️ Removed blocked user {user_id} from database")
+
+        logger.info(f"✅ Daily puzzle task completed: {success_count}/{len(users)} sent, {len(blocked_users)} blocked users removed")
 
     except Exception as e:
         logger.error(f"❌ send_daily_puzzle failed: {e}", exc_info=True)
@@ -86,8 +97,11 @@ async def send_daily_chess_images():
             return
 
         success_count = 0
+        blocked_users = set()
         for image_url in valid_images:
             for user_id in users:
+                if user_id in blocked_users:
+                    continue  # Skip already blocked users
                 try:
                     user_lang = await get_user_language(user_id)
                     await bot.send_photo(
@@ -97,9 +111,19 @@ async def send_daily_chess_images():
                     )
                     success_count += 1
                 except Exception as e:
-                    logger.error(f"Failed to send image to {user_id}: {e}")
+                    error_str = str(e).lower()
+                    if "blocked" in error_str or "deactivated" in error_str:
+                        blocked_users.add(user_id)
+                        logger.warning(f"User {user_id} blocked/deactivated, will be removed")
+                    else:
+                        logger.error(f"Failed to send image to {user_id}: {e}")
 
-        logger.info(f"✅ Daily images task completed: {success_count} images sent")
+        # Remove blocked users from database
+        for user_id in blocked_users:
+            await remove_user(user_id)
+            logger.info(f"🗑️ Removed blocked user {user_id} from database")
+
+        logger.info(f"✅ Daily images task completed: {success_count} images sent, {len(blocked_users)} blocked users removed")
 
     except Exception as e:
         logger.error(f"❌ send_daily_chess_images failed: {e}", exc_info=True)
@@ -118,6 +142,7 @@ async def send_chess_fact():
         logger.info(f"📋 Found {len(users)} users for chess fact")
 
         success_count = 0
+        blocked_users = []
         for user_id in users:
             try:
                 user_lang = await get_user_language(user_id)
@@ -131,9 +156,19 @@ async def send_chess_fact():
                 success_count += 1
                 logger.info(f"Chess fact sent to {user_id}")
             except Exception as e:
-                logger.error(f"Failed to send fact to {user_id}: {e}")
+                error_str = str(e).lower()
+                if "blocked" in error_str or "deactivated" in error_str:
+                    blocked_users.append(user_id)
+                    logger.warning(f"User {user_id} blocked/deactivated, will be removed")
+                else:
+                    logger.error(f"Failed to send fact to {user_id}: {e}")
 
-        logger.info(f"✅ Chess fact task completed: {success_count}/{len(users)} sent")
+        # Remove blocked users from database
+        for user_id in blocked_users:
+            await remove_user(user_id)
+            logger.info(f"🗑️ Removed blocked user {user_id} from database")
+
+        logger.info(f"✅ Chess fact task completed: {success_count}/{len(users)} sent, {len(blocked_users)} blocked users removed")
 
     except Exception as e:
         logger.error(f"❌ send_chess_fact failed: {e}", exc_info=True)
