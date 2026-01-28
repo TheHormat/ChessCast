@@ -21,9 +21,13 @@ async def add_user(user_id: int, language: str = "en"):
 
 
 async def remove_user(user_id: int):
-    """Remove a user from the database."""
+    """Remove a user and all related data from the database."""
     pool = get_pool()
     async with pool.acquire() as conn:
+        # Delete from related tables first (foreign key constraints)
+        await conn.execute("DELETE FROM user_achievements WHERE user_id = $1", user_id)
+        await conn.execute("DELETE FROM rating_history WHERE user_id = $1", user_id)
+        # Then delete the user
         await conn.execute("DELETE FROM users WHERE user_id = $1", user_id)
 
 

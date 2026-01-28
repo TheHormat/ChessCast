@@ -430,6 +430,7 @@ async def test_scheduler_command(update: Update, context: CallbackContext) -> No
     """Handle /testscheduler command - Test scheduled tasks manually."""
     import schedule
     from handlers.scheduled import send_daily_puzzle, send_daily_chess_images, send_chess_fact
+    from api.gpt_api import test_api_connection, get_chess_fact as get_gpt_fact
 
     user_id = update.effective_chat.id
 
@@ -447,9 +448,11 @@ async def test_scheduler_command(update: Update, context: CallbackContext) -> No
             f"Active jobs: {len(jobs)}\n"
             f"{job_info}\n\n"
             f"**Usage:**\n"
-            f"/testscheduler puzzle - Test daily puzzle\n"
-            f"/testscheduler images - Test daily images\n"
-            f"/testscheduler fact - Test chess fact",
+            f"`/testscheduler puzzle` - Test daily puzzle\n"
+            f"`/testscheduler images` - Test daily images\n"
+            f"`/testscheduler fact` - Test chess fact (all users)\n"
+            f"`/testscheduler gpt` - Test GPT API connection\n"
+            f"`/testscheduler myfact` - Get a fact just for you",
             parse_mode="Markdown"
         )
         return
@@ -467,12 +470,25 @@ async def test_scheduler_command(update: Update, context: CallbackContext) -> No
         await update.message.reply_text("✅ Daily images test completed. Check logs for details.")
 
     elif task == "fact":
-        await update.message.reply_text("💡 Testing chess fact...")
+        await update.message.reply_text("💡 Testing chess fact (sending to all users)...")
         await send_chess_fact()
         await update.message.reply_text("✅ Chess fact test completed. Check logs for details.")
+
+    elif task == "gpt":
+        await update.message.reply_text("🤖 Testing GPT API connection...")
+        success = await test_api_connection()
+        if success:
+            await update.message.reply_text("✅ GPT API connection is working!")
+        else:
+            await update.message.reply_text("❌ GPT API connection failed. Check your API key and logs.")
+
+    elif task == "myfact":
+        await update.message.reply_text("🤖 Getting a chess fact just for you...")
+        fact = await get_gpt_fact(user_id)
+        await update.message.reply_text(fact, parse_mode="Markdown")
 
     else:
         await update.message.reply_text(
             f"❌ Unknown task: {task}\n\n"
-            f"Available: puzzle, images, fact"
+            f"Available: puzzle, images, fact, gpt, myfact"
         )
